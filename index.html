@@ -87,8 +87,8 @@ h1{font-size:clamp(2.9rem,12.4vw,6.6rem);line-height:.98}
 h1 em{padding-right:.04em}
 .sub{font-size:clamp(17px,4.6vw,20px);color:var(--dim);margin:22px 0 30px;max-width:30em}
 .sub b{display:block;color:var(--ink);font-weight:500;margin-top:6px}
-.micro{display:flex;align-items:center;gap:9px;margin:16px 0 0;font-size:14px;color:var(--dim)}
-.dot{width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.14);flex:none}
+.micro{display:flex;align-items:flex-start;gap:9px;margin:16px 0 0;font-size:14px;color:var(--dim)}
+.dot{width:7px;height:7px;margin-top:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.14);flex:none}
 .hero-media{position:relative;display:grid;place-items:center}
 .hero-media::before{content:"";position:absolute;width:100%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(245,165,36,.16),transparent);z-index:-1}
 .js .hero-copy>*,.js .hero-media{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
@@ -100,7 +100,7 @@ h1 em{padding-right:.04em}
 .screen{position:relative;height:100%;border-radius:25px;overflow:hidden;background:#141210;isolation:isolate}
 .screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:transparent;z-index:1}
 .screen video.off{display:none}
-.snd{position:absolute;z-index:3;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:rgba(11,11,12,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);font:500 13.5px var(--sans);cursor:pointer}
+.snd{position:absolute;z-index:3;right:12px;top:12px;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:rgba(11,11,12,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);font:500 13.5px var(--sans);cursor:pointer}
 .snd svg{width:18px;height:18px}
 .snd .on{display:none}.snd[aria-pressed=true] .on{display:block}.snd[aria-pressed=true] .off{display:none}
 
@@ -244,7 +244,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     <a class="pill wa" data-cta="topbar" href="#"><svg class="wa-g"><use href="#wa"/></svg>WhatsApp</a>
   </header>
 
-  <section class="hero" id="hero">
+  <section class="hero has-media" id="hero">
     <div class="hero-copy">
       <ul class="langs" aria-label="Languages">
         <li class="on" lang="te">తెలుగు</li><li lang="hi">हिंदी</li><li>Hinglish</li><li>English</li>
@@ -254,10 +254,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       <a class="btn wa" data-cta="hero" href="#"><svg class="wa-g"><use href="#wa"/></svg>Get a sample ad on WhatsApp <span class="ar">→</span></a>
       <p class="micro"><i class="dot"></i>Reply in under 1 hour · Your ad in 1 day · Hyderabad</p>
     </div>
-    <div class="hero-media">
+    <div class="hero-media ok">
       <div class="phone">
         <div class="screen" data-v="1" data-clip="hero.mp4" data-cap="రోజూ ఉదయం *తాజా* బిర్యానీ">
-          <video src="videos/hero.mp4" poster="videos/hero.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Sample video ad"></video>
+          <video src="videos/hero.mp4" poster="videos/hero.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Sample AI video ad in Hinglish"></video>
           <button class="snd" type="button" aria-pressed="false"><svg class="i off"><use href="#spk"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg><svg class="i on"><use href="#spk"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span>Tap for sound</span></button>
         </div>
       </div>
@@ -431,7 +431,7 @@ const watch = v => { v.addEventListener('error', () => v.classList.add('off')); 
   // hero
   const hv = $('.hero video'), hm = $('.hero-media');
   if (hv && await exists(srcOf(hv))) { hm.classList.add('ok'); $('.hero').classList.add('has-media'); watch(hv); }
-  else if (hv) { hv.removeAttribute('src'); hv.removeAttribute('autoplay'); }
+  else if (hv) { hv.removeAttribute('src'); hv.removeAttribute('autoplay'); hm.classList.remove('ok'); $('.hero').classList.remove('has-media'); }
   // reel
   const reel = $('#reel'), reelTrack = $('#track');
   if (reelTrack) {
