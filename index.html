@@ -257,7 +257,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     <div class="hero-media ok">
       <div class="phone">
         <div class="screen" data-v="1" data-clip="hero.mp4" data-cap="రోజూ ఉదయం *తాజా* బిర్యానీ">
-          <video src="videos/hero.mp4" poster="videos/hero.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Sample AI video ad in Hinglish"></video>
+          <video src="videos/hero.mp4?v=2" poster="videos/hero.jpg?v=2" autoplay muted loop playsinline preload="metadata" aria-label="Sample AI video ad in Hinglish"></video>
           <button class="snd" type="button" aria-pressed="false"><svg class="i off"><use href="#spk"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg><svg class="i on"><use href="#spk"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span>Tap for sound</span></button>
         </div>
       </div>
@@ -415,7 +415,7 @@ $$('.screen').forEach(placeholder);
 const srcOf = v => v.getAttribute('src') || v.dataset.src;
 async function exists(url) {
   if (!CONFIG.checkVideos) return true;
-  try { const r = await fetch(url, { method: 'HEAD' }); return r.ok && /video|octet/.test(r.headers.get('content-type') || ''); }
+  try { const r = await fetch(url, { method: 'HEAD', cache: 'no-store' }); return r.ok && !/text\/html/.test(r.headers.get('content-type') || ''); }
   catch (e) { return false; }
 }
 const vio = new IntersectionObserver(entries => entries.forEach(e => {
@@ -430,8 +430,11 @@ const watch = v => { v.addEventListener('error', () => v.classList.add('off')); 
 (async () => {
   // hero
   const hv = $('.hero video'), hm = $('.hero-media');
-  if (hv && await exists(srcOf(hv))) { hm.classList.add('ok'); $('.hero').classList.add('has-media'); watch(hv); }
-  else if (hv) { hv.removeAttribute('src'); hv.removeAttribute('autoplay'); hm.classList.remove('ok'); $('.hero').classList.remove('has-media'); }
+  // the hero clip is shown straight away; it only steps aside if the file truly fails to load
+  if (hv) {
+    hv.addEventListener('error', () => { hm.classList.remove('ok'); $('.hero').classList.remove('has-media'); });
+    watch(hv);
+  }
   // reel
   const reel = $('#reel'), reelTrack = $('#track');
   if (reelTrack) {
